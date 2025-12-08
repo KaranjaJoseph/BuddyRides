@@ -1,0 +1,28 @@
+<h2>Your Shopping Cart</h2>
+
+{% if cart %}
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item_id, item in cart.items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>Ksh {{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>Ksh {{ item.subtotal|floatformat:2 }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Total: Ksh {{ total_price|floatformat:2 }}</h3>
+    <p><a href="{% url 'checkout' %}">Proceed to Checkout</a></p>
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}

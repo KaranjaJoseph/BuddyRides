@@ -1,0 +1,985 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>EV</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+ 
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'css/main.css' %}" rel="stylesheet">
+
+
+</head>
+
+<body class="index-page">
+  {% block content %}
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        
+        <span>⚡🚗</span>
+ 
+
+
+        <h1 class="sitename">Electric Vehicles</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About EVs</a></li>
+          <li><a href="#menu">Accesories And Spares</a></li>
+          <li><a href="#book-a-table">BuddyRides</a></li>
+          <li><a href="#chefs">Our Experts</a></li>
+          <li><a href="#events">EV Insights</a></li>
+        <li>
+          <a href="{% url 'cart' %}" class="btn btn-primary">🛒 View Cart</a>
+          <a href="{% url 'cart' %}" class="btn btn-warning">
+            🛒 Cart ({{ cart_item_count }})
+        </a>
+
+        </li>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted d-none d-sm-block" href="#book-a-table">Book a Ride</a>
+
+    </div>
+  </header>
+
+
+  <main class="main">
+   
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container-fluid hero-container" data-aos="fade-up">
+        <div class="row g-0 align-items-center">
+          <div class="col-lg-6 content-col">
+            <div class="content-wrapper">
+              <div class="status-badge">Form Ni EV</div>
+              <h2>Drive green, ride smart — your gateway to electric mobility</h2>
+              <p>Find EV rides, explore charging stations, and join the movement toward a cleaner future.</p>
+
+              <div class="opening-hours" data-aos="fade-up" data-aos-delay="500">
+                <i class="bi bi-clock"></i>
+                <span>Help Make The Earth Greener And Cleaner</span>
+              </div>
+
+              <div class="btn-group">
+                <a href="#book-a-table" class="btn btn-book">Book a Ride</a>
+                <a href="#menu" class="btn btn-menu">Explore Our Accesories</a>
+              </div>
+
+       
+            </div>
+          </div>
+
+          <div class="col-lg-6 swiper-col">
+            <div class="swiper hero-swiper init-swiper" data-aos="zoom-out" data-aos-delay="100">
+              <script type="application/json" class="swiper-config">
+                {
+                  "loop": true,
+                  "speed": 800,
+                  "autoplay": {
+                    "delay": 5000
+                  },
+                  "effect": "fade",
+                  "slidesPerView": 1,
+                  "navigation": {
+                    "nextEl": ".swiper-button-next",
+                    "prevEl": ".swiper-button-prev"
+                  }
+                }
+              </script>
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <div class="img-container">
+                    
+                    <img src="{% static 'img/istockphoto-1662932717-1024x1024.jpg' %}" alt="may be an image of electric car">
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="img-container">
+             
+                    <img src="{% static 'img/bus.jpeg' %}" alt="may be an image of  a electric car">
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="img-container">
+                  
+                    <img src="https://media.istockphoto.com/id/1997223655/photo/electric-car-charging.jpg?s=612x612&w=0&k=20&c=Us3DbGsqu4wmCn0eZFfLZQnLuHGM6sFwyHdCoevnP7U=" alt="image of place">
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-button-next"></div>
+              <div class="swiper-button-prev"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="about-content">
+              <h3>The Journey</h3>
+              <p class="fst-italic">Electric vehicles first appeared in the late 1800s, declined as gasoline engines dominated, but reemerged with modern technology. Advances in lithium-ion batteries, fast charging, regenerative braking, and smart systems have revolutionized EV performance, efficiency, and global sustainability efforts.</p>
+              <p>Today, electric vehicles dominate modern innovation, offering clean, efficient transportation. With advanced batteries, AI integration, fast-charging networks, and expanding infrastructure, EVs enhance performance, reduce emissions, and drive global progress toward a smarter, greener, and sustainable automotive future.</p>
+              <div class="chef-signature mt-4">
+                <div class="row align-items-center">
+                  <div class="col-auto">
+           <p>Future electric vehicles will merge robotics, AI, and IoT to enable fully self-driving, intelligent systems. These technologies will optimize traffic, enhance safety, and reduce emissions—creating cleaner environments and revolutionizing global transportation through sustainable, interconnected mobility solutions.</p>
+
+                  </div>
+                  <div class="col">
+                   
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="300">
+            <div class="about-image-wrapper">
+             
+              assets/img/past.jpg
+              <img src=" {% static 'img/past.jpg' %}" class="img-fluid main-image shadow" alt="Restaurant Interior">
+              <img src="{% static 'img/premium2.jpg' %}" class="img-fluid accent-image shadow" alt="Chef Preparing Food">
+              <span class="establishment-year d-flex align-items-center justify-content-center text-center">Est. 2005</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-5 pt-4 features-section">
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-box">
+              <div class="feature-icon">
+                <i class="bi bi-award"></i>
+              </div>
+              <h4>Fast Charging</h4>
+              <p>Fast charging powers EVs quickly, reducing downtime and enabling longer travel with efficient, high-speed energy transfer.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-box">
+              <div class="feature-icon">
+                <i class="bi bi-egg-fried"></i>
+              </div>
+              <h4>Cheaper Costs</h4>
+              <p>Fast charging lowers overall EV ownership costs by reducing fuel expenses, maintenance needs, and time spent charging compared to traditional refueling.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+            <div class="feature-box">
+              <div class="feature-icon">
+                <i class="bi bi-people"></i>
+              </div>
+              <h4>Greener World</h4>
+              <p>Electric vehicles promote a greener world by cutting carbon emissions, reducing air pollution, and encouraging cleaner, sustainable energy for future generations..</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="500">
+            <div class="feature-box">
+              <div class="feature-icon">
+                <i class="bi bi-heart"></i>
+              </div>
+              <h4>More Safety</h4>
+              <p>Electric vehicles offer greater safety through advanced sensors, AI-assisted driving, lower fire risks, and improved stability, ensuring safer roads and enhanced passenger protection worldwide..</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3">
+          <div class="col-lg-12" data-aos="fade-up" data-aos-delay="200">
+            <div class="stats-container">
+              <div class="stat-item">
+                <span class="stat-number"><span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="0" class="purecounter">35</span>+</span>
+                <p class="stat-label">Years In The Making</p>
+              </div>
+
+              <div class="stat-item">
+                <span class="stat-number"><span data-purecounter-start="150000" data-purecounter-end="1500000" data-purecounter-duration="0" class="purecounter">15 Million Cars</span></span>
+                <p class="stat-label">No Of Evs</p>
+              </div>
+
+            
+
+              <div class="stat-item">
+                <span class="stat-number"><span data-purecounter-start="0" data-purecounter-end="25000" data-purecounter-duration="0" class="purecounter">15000</span>+</span>
+                <p class="stat-label">Happy Drivers</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Menu Section -->
+ 
+    <section id="menu" class="menu section">
+      <h3 style="text-align: center;"><b>Accesories And Spares</b></h3>
+      <form method="GET" class="bg-dark text-white p-3 rounded">
+        
+        <input 
+          type="text" 
+          name="q" 
+          placeholder="Search accessories..." 
+          class="form-control"
+          value="{{ request.GET.q }}"
+        >
+        <div class="col-md-1">
+          <select name="sort" class="form-control" onchange="this.form.submit()">
+            <option value="">Sort</option>
+            <option value="low" {% if request.GET.sort == 'low' %}selected{% endif %}>
+              Low → High
+            </option>
+            <option value="high" {% if request.GET.sort == 'high' %}selected{% endif %}>
+              High → Low
+            </option>
+          </select>
+        </div>
+      </form>
+
+   
+          <table class="table table-hover table-dark">
+          <tr>
+            <th>#</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th>Quantity</th>
+            <th>Add to Cart</th>
+
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in accesories %}
+          <tr>
+            <td>{{forloop.counter}}</td>
+            <td>
+              {% if product.image %}
+              <img
+                src="{{ product.image.url }}"
+                alt="{{ product.name }}"
+                width="100"
+                height="100"
+              />
+              {% else %}
+              No Image Added
+              {% endif %}
+            </td>
+            <td>{{product.name}}</td>
+            <td>{{product.price}}</td>
+            <td>{{product.description}}</td>
+            <td>{{ product.quantity}}</td>
+            <td>
+              <form action="{% url 'add_to_cart' product.id %}" method="POST">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-success btn-sm">Add to Cart</button>
+              </form>
+          </td>
+          
+        
+           
+            {% empty %}
+            <td colspan="5" class="text-center">Item Not Available</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    </section>
+  
+    <section id="chefs" class="chefs section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Our Experts</h2>
+        <p>Meet The Team Of Experts</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="chef-highlight" data-aos="fade-right" data-aos-delay="200">
+              <figure class="chef-image">
+                <img src="https://media.istockphoto.com/id/1285071153/photo/smiling-happy-bearded-tattooed-worker-in-overalls-standing-next-to-truck-with-arms-crossed.jpg?s=1024x1024&w=is&k=20&c=EpVezZ38cJJK7Qjg86dMjvkosdJhDBHgAek1p5eSs84=" class="img-fluid" alt="Executive Chef">
+              </figure>
+              <div class="chef-details">
+                <h3>Lead Mechanic</h3>
+                <h2>Gabriel Turner</h2>
+                <div class="chef-awards">
+                  <span><i class="bi bi-star-fill"></i> James Beard Award</span>
+                  <span><i class="bi bi-star-fill"></i> Two Michelin Stars</span>
+                </div>
+                <p>Award Winning Mechanic Specializing In Electric Vehicles With Over 15 Years Experience</p>
+                <div class="chef-signature">
+              
+                  <img src="{% static 'img/misc/signature-1.webp'%}" alt="Chef Signature">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="team-container" data-aos="fade-left" data-aos-delay="300">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="chef-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="chef-img">
+                      <img src="https://cdn.pixabay.com/photo/2014/05/17/13/33/girl-346223_640.jpg" class="img-fluid" alt="Chef Portrait">
+                      <div class="social-links">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                      </div>
+                    </div>
+                    <div class="chef-info">
+                      <h4>Sophia Martinez</h4>
+                      <p class="role">Interiour Designer Modification Expert </p>
+                      <p class="details">She Is A Graduate In Interiour Design With 5 years Experience In Car Modification To Suit Customers Needs</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="chef-card" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="chef-img">
+                      <img src="https://cdn.pixabay.com/photo/2022/11/30/00/49/mechanic-7625592_640.jpg" class="img-fluid" alt="Chef Portrait">
+                      <div class="social-links">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                      </div>
+                    </div>
+                    <div class="chef-info">
+                      <h4>Marcus Chen</h4>
+                      <p class="role">Battery specialist</p>
+                      <p class="details">Marcus Specializes In Ev Batteries Repairs And Modifications.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="chef-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="chef-img">
+                      <img src="https://cdn.pixabay.com/photo/2021/07/28/07/09/man-6498474_640.jpg" class="img-fluid" alt="Chef Portrait">
+                      <div class="social-links">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                      </div>
+                    </div>
+                    <div class="chef-info">
+                      <h4>Jonathan Williams</h4>
+                      <p class="role">Sound Engineer</p>
+                      <p class="details">Experienced Sound Engineer Who Actualizes Customer Dreams And Desires.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="chef-card" data-aos="zoom-in" data-aos-delay="350">
+                    <div class="chef-img">
+                      <img src="https://cdn.pixabay.com/photo/2024/01/10/16/20/woman-8499928_640.jpg" class="img-fluid" alt="Chef Portrait">
+                      <div class="social-links">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                      </div>
+                    </div>
+                    <div class="chef-info">
+                      <h4>Isabella Romano</h4>
+                      <p class="role">BodyWork Expert</p>
+                      <p class="details">She Is An Expert In Body Work And Modifications With 7 Years Experience.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Chefs Section -->
+
+    <!-- Book A Table Section -->
+    <section id="book-a-table" class="book-a-table section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-5 mb-5">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+            <div class="reservation-info">
+              <div class="text-content">
+                <h3>Book A Ride</h3>
+               <p>Book a ride today — enjoy cheaper travel, enhanced safety, and reduced emissions with our reliable, eco-friendly electric vehicle network.</p>
+                <div class="reservation-details mt-4">
+                  <div class="detail-item">
+                    <i class="bi bi-clock"></i>
+                    <div>
+                      <h5>Open Hours</h5>
+                      <p>Monday - Friday: 7:00 AM - 11:00 PM<br>
+                        Saturday - Sunday: 8:00 AM - 12:00 AM</p>
+                    </div>
+                  </div>
+
+                  <div class="detail-item">
+                    <i class="bi bi-geo-alt"></i>
+                    <div>
+                      <h5>Location</h5>
+                      <p>Nairobi,Nanyuki,Kiambu<br>
+                        Kenya</p>
+                    </div>
+                  </div>
+
+                  <div class="detail-item">
+                    <i class="bi bi-telephone"></i>
+                    <div>
+                      <h5>Call Us</h5>
+                      <p>+254 (011) 241-450-1</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <div class="reservation-image">
+              <img src="{% static 'img/bd.jpg'%}" alt="Restaurant interior" class="img-fluid rounded">
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12" data-aos="fade-up" data-aos-delay="400">
+            <div class="reservation-form-wrapper">
+              <div class="form-header">
+                <h3>Book A Ride</h3>
+                <p>Please fill the form below to Book A Ride</p>
+              </div>
+
+          
+              <form action="https://formspree.io/f/mdkvarad"  method="post"  >
+
+              
+                {% csrf_token %}
+                <div class="row gy-4">
+              
+                  <div class="col-lg-4 form-group">
+                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                  </div>
+                  <div class="col-lg-4 form-group">
+                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  </div>
+                  <div class="col-lg-4 form-group">
+                    <input type="text" class="form-control" name="phone" placeholder="Your Phone" required="">
+                  </div>
+                  <div class="col-lg-4 form-group">
+                    <input type="text" class="form-control" name="Location" placeholder="Your Current Location" required="">
+                  </div>
+                  <div class="col-lg-4 form-group">
+                    <input type="text" class="form-control" name="Destination" placeholder="Your Destination" required="">
+                  </div>
+                  <div class="col-lg-4 form-group">
+                    <select name="people" class="form-select" required="">
+                      <option value="">Number of Passengers</option>
+                      <option value="1">1 Person</option>
+                      <option value="2">2 People</option>
+                      <option value="3">3 People</option>
+                      <option value="4">4 People</option>
+                      <option value="5">5 People</option>
+                      <option value="6">6+ People</option>
+                    </select>
+                  </div>
+                  <div class="col-lg-4 form-group">
+                    <input type="date" name="date" class="form-control" placeholder="Date" required="">
+                  </div>
+                  <div class="col-lg-4 form-group">
+                    <input type="time" class="form-control" name="time" id="time" placeholder="Time" required="">
+                  </div>
+                 
+                </div>
+
+               
+
+                <div class="text-center mt-4">
+                  <button type="submit"  onclass="btn-book-table" >Book Now</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Book A Table Section -->
+
+    <!-- Location Section -->
+    <section id="location" class="location section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Location</h2>
+        <p>Experince BuddyRides In Towns Like Nairobi,Nanyuki,Kiambu</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row g-4">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+            <div class="map-container">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255282.35869074156!2d36.68257868686788!3d-1.3028602779443674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1172d84d49a7%3A0xf7cf0254b297924c!2sNairobi!5e0!3m2!1sen!2ske!4v1762545320099!5m2!1sen!2ske" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+            <div class="info-container">
+              <div class="section-header">
+                <h2>Find Us</h2>
+                <p>Visit Us Today/Partner With Us</p>
+              </div>
+
+              <div class="info-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="info-icon">
+                  <i class="bi bi-geo-alt"></i>
+                </div>
+                <div class="info-content">
+                  <h3>Our Location</h3>
+                  <p>Luthuli Avenue -Nairobi</p>
+                </div>
+              </div>
+
+              <div class="info-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="info-icon">
+                  <i class="bi bi-telephone"></i>
+                </div>
+                <div class="info-content">
+                  <h3>BuddyRides</h3>
+                  <p>+254 (011) 241-450-1</p>
+                  <p class="small-text">We recommend making rides reservations at least 48 hours in advance</p>
+                </div>
+              </div>
+
+              <div class="info-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="info-icon">
+                  <i class="bi bi-clock"></i>
+                </div>
+                <div class="info-content">
+                  <h3>Hours</h3>
+                  <div class="hours-grid">
+                    <div class="day">Monday - Friday</div>
+                    <div class="time">7:00 AM - 11:00 PM</div>
+
+                    <div class="day">Saturday - Sunday</div>
+                    <div class="time">8:00 AM - 12:00 AM</div>
+
+                
+
+                 
+                  </div>
+                </div>
+              </div>
+
+              <div class="cta-wrapper" data-aos="fade-up" data-aos-delay="600">
+                <a href="#" class="btn-book">Make a Reservation For Rids</a>
+                <a href="#" class="btn-contact">Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Location Section -->
+
+    <!-- Events Section -->
+    <section id="events" class="events section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="intro-text text-center mb-5" data-aos="fade-up" data-aos-delay="150">
+          <h2>The Green Movement</h2>
+          <p>The Role Of Evs In Greener World And Cleaner Environmnt.</p>
+        </div>
+
+        <div class="event-types">
+          <div class="row">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+              <div class="event-type-card">
+                <div class="icon-wrapper">
+                  <i class="bi bi-calendar-heart"></i>
+                </div>
+                <h3>Reduced Emissions </h3>
+                <p>Evs Reduce Smoke Emissions To Zero As Compared To Petroleum And Diesel Vehicles.</p>
+                <span class="capacity">Up to 90% Less Emission</span>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+              <div class="event-type-card">
+                <div class="icon-wrapper">
+                  <i class="bi bi-building"></i>
+                </div>
+                <h3>Less Reliance On Fossil Fuels</h3>
+                <p>Evs Help Reduce The Reliance On Fossil Fuel Like Petroleum.</p>
+                <span class="capacity"></span>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+              <div class="event-type-card">
+                <div class="icon-wrapper">
+                  <i class="bi bi-people"></i>
+                </div>
+                <h3>Reduced Costs</h3>
+                <p>The Need For Daily Fuel Money Is Eliminated .</p>
+                <span class="capacity">Up to 50% less costs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-showcase" data-aos="fade-up" data-aos-delay="150">
+          <div class="row g-3">
+            <div class="col-lg-8">
+              <div class="main-image" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://cdn.pixabay.com/photo/2021/07/23/11/38/town-6487197_640.jpg" alt="Event Space" class="img-fluid">
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="row g-3">
+                <div class="col-lg-12 col-md-6">
+                  <div class="gallery-item" data-aos="zoom-in" data-aos-delay="250">
+                    <img src="https://cdn.pixabay.com/photo/2019/03/16/16/01/school-strike-4-climate-4059175_640.jpg" alt="Event" class="img-fluid">
+                  </div>
+                </div>
+                <div class="col-lg-12 col-md-6">
+                  <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://cdn.pixabay.com/photo/2019/01/18/20/15/rain-3940580_640.jpg" alt="Event" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-cta" data-aos="fade-up" data-aos-delay="200">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <h3>Upcoming EV Events</h3>
+              <p>
+                Upcoming electric vehicle events will showcase new models, battery innovations, charging technologies, sustainability trends, and industry collaborations shaping future transportation.
+
+              </p>
+              
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="#" class="btn-reserve">Reserve Venue</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-events" data-aos="fade-up" data-aos-delay="200">
+          <h3>Upcoming Featured Events</h3>
+
+          <div class="row g-4">
+            <div class="col-lg-6 col-md-6">
+              <div class="featured-event-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="event-date">
+                  <span class="month">Jun</span>
+                  <span class="day">18</span>
+                </div>
+                <div class="event-content">
+                  <div class="event-image">
+                    <img src="{% static 'img/restaurant/event-3.webp'%}" alt="Summer Wine Festival" class="img-fluid">
+                  </div>
+                  <div class="event-info">
+                    <h4>Kenya</h4>
+                    <ul class="event-meta">
+                      <li><i class="bi bi-clock"></i> 6:00 PM - 10:00 PM</li>
+                      <li><i class="bi bi-geo-alt"></i> Kenya</li>
+                    </ul>
+                    <p>Kenya’s upcoming Electric Mobility Expo will bring together automakers, innovators, and policy leaders to highlight new EV models, charging solutions, and sustainable transport strategies aimed at accelerating the country’s transition to clean mobility..</p>
+                    <a href="#" class="btn-details">View Details</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6">
+              <div class="featured-event-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="event-date">
+                  <span class="month">Jul</span>
+                  <span class="day">05</span>
+                </div>
+                <div class="event-content">
+                  <div class="event-image">
+                    <img src="{% static 'img/restaurant/event-8.webp' %}" alt="Gourmet Tasting Night" class="img-fluid">
+                  </div>
+                  <div class="event-info">
+                    <h4>Germany</h4>
+                    <ul class="event-meta">
+                      <li><i class="bi bi-clock"></i> 7:30 PM - 11:00 PM</li>
+                      <li><i class="bi bi-geo-alt"></i> Germany</li>
+                    </ul>
+                    <p>Germany’s upcoming Electric Mobility Summit will feature leading automakers unveiling advanced EV technologies, fast-charging systems, and sustainability initiatives designed to strengthen the country’s leadership in clean transportation..</p>
+                    <a href="#" class="btn-details">View Details</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Events Section -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p>Reach Us-To Learn More</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Contact Info Boxes -->
+        <div class="row gy-4 mb-5">
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="contact-info-box">
+              <div class="icon-box">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+              <div class="info-content">
+                <h4>Our Address</h4>
+                <p>Luthuli Avenue</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="contact-info-box">
+              <div class="icon-box">
+                <i class="bi bi-envelope"></i>
+              </div>
+              <div class="info-content">
+                <h4>Email Address</h4>
+                <p>BuddyRides@gmail.com</p>
+             
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="contact-info-box">
+              <div class="icon-box">
+                <i class="bi bi-headset"></i>
+              </div>
+              <div class="info-content">
+                <h4>Hours of Operation</h4>
+                <p>Sunday-Fri: 9 AM - 6 PM</p>
+                <p>Saturday: 9 AM - 4 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Google Maps (Full Width) -->
+      <div class="map-section" data-aos="fade-up" data-aos-delay="200">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d48389.78314118045!2d-74.006138!3d40.710059!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a22a3bda30d%3A0xb89d1fe6bc499443!2sDowntown%20Conference%20Center!5e0!3m2!1sen!2sus!4v1676961268712!5m2!1sen!2sus" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <!-- Contact Form Section (Overlapping) -->
+      <div class="container form-container-overlap">
+        <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="300">
+          <div class="col-lg-10">
+            <div class="contact-form-wrapper">
+              <h2 class="text-center mb-4">Get in Touch</h2>
+
+              <form action="https://formspree.io/f/mdkvarad" method="post" class="php-email-form">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <div class="input-with-icon">
+                        <i class="bi bi-person"></i>
+                        <input type="text" class="form-control" name="name" placeholder="First Name" required="">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <div class="input-with-icon">
+                        <i class="bi bi-envelope"></i>
+                        <input type="email" class="form-control" name="email" placeholder="Email Address" required="">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <div class="input-with-icon">
+                        <i class="bi bi-text-left"></i>
+                        <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-group">
+                      <div class="input-with-icon">
+                        <i class="bi bi-chat-dots message-icon"></i>
+                        <textarea class="form-control" name="message" placeholder="Write Message..." style="height: 180px" required=""></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="loading">Loading</div>
+                    <div class="error-message"></div>
+                    <div class="sent-message">Your message has been sent. Thank you!</div>
+                  </div>
+
+                  <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-primary btn-submit">SEND MESSAGE</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Contact Section -->
+
+  </main>
+
+
+  <footer id="footer" class="footer">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-5 col-md-12 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">BuddyRides</span>
+          </a>
+          <p>At BuddyRides, we’re committed to creating a greener world by promoting cleaner travel choices. By offering affordable, eco-friendly mobility options, we help reduce carbon emissions while keeping transportation accessible for everyone. Together, we can move toward a cleaner climate and a more sustainable future.</p>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href="https://facebook.com/Jose Karanja "><i class="bi bi-facebook"></i></a>
+         
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About us</a></li>
+            <li><a href="#menu">Services</a></li>
+         
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#menu">Charging Stations</a></li>
+            <li><a href="#menu">Audio Installation</a></li>
+            <li><a href="#menu">Batteris And Charging Systems</a></li>
+           
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+          <h4>Contact Us</h4>
+          <p>Luthuli Avenue</p>
+          <p>Nairobi</p>
+          <p>Kenya</p>
+          <p class="mt-4"><strong>Phone:</strong> <span>+1 234567</span></p>
+          <p><strong>Email:</strong> <span>BuddyRides@gmail.com</span></p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">BuddyRides</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+      
+        Designed by <a href="https://bootstrapmade.com/">Karanja</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+
+
+  <!-- Main JS File -->
+  <script src="{% static 'js/main.js' %}"></script>
+  {% endblock %}
+</body>
+
+</html>
